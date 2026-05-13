@@ -5,28 +5,43 @@ import { motion, AnimatePresence } from "framer-motion"
 import SelectFile from "./components/SelectFile"
 import ConvertTo from "./components/ConvertTo"
 import SeletedFile from "./components/SeletedFile"
+import { getExtension } from "./utils/getExtencion"
+import { FILE_TYPES, FileType } from "./types/typeFile"
 
 export default function App() {
-	const [file, setFile] = useState<{ filePath: string; fileName: string }>()
-
+	const [file, setFile] = useState<{ filePath: string; fileName: string; typeFile: FileType; extension: string }>()
+	const filters = Object.entries(FILE_TYPES).map(([name, extensions]) => ({
+		name,
+		extensions: [...extensions],
+	}))
 	const openFile = async () => {
 		const selected = await open({
 			multiple: false,
-			filters: [{ name: "Video", extensions: ["mp4", "avi", "mkv"] }],
+			filters,
 		})
 		if (!selected) return
-		setFile({ fileName: selected.split("/").pop() || selected, filePath: selected })
+		const extensionType = getExtension(selected.split("\\").pop()?.split(".").pop() || "")
+		const extension = selected.split("\\").pop()?.split(".").pop() || ""
+		const name = selected.split("\\").pop() || selected
+		setFile({
+			fileName: name,
+			filePath: selected,
+			typeFile: extensionType,
+			extension,
+		})
+		console.log(extension)
 	}
 
-	async function handleConvert() {
+	async function handleConvert(to: string) {
 		if (!file) return
 
 		const outputPath = await save({
-			filters: [{ name: "MP3", extensions: ["mp3"] }],
-			defaultPath: "output.mp3",
+			filters: [{ name: `${to.toUpperCase()}`, extensions: [`${to}`] }],
+			defaultPath: `${file.fileName.split(".")[0]}.${to}`,
 		})
 
 		if (!outputPath) return
+		console.log(outputPath)
 		try {
 			const result = await invoke("convert_ffmpeg", {
 				input: file.filePath,
@@ -49,7 +64,7 @@ export default function App() {
 						exit={{ height: 0, opacity: 0 }}
 						transition={{ duration: 0.25, ease: "easeInOut" }}
 						style={{ overflow: "hidden", padding: "4px", margin: "-4px" }}>
-						<SeletedFile nameFile={file.fileName} typeFile="image" deleteFile={() => setFile(undefined)} />
+						<SeletedFile nameFile={file.fileName} typeFile={file.typeFile} deleteFile={() => setFile(undefined)} />
 					</motion.div>
 				) : (
 					<motion.div
@@ -73,7 +88,7 @@ export default function App() {
 						exit={{ height: 0, opacity: 0 }}
 						transition={{ duration: 0.25, ease: "easeInOut", delay: 0.05 }}
 						style={{ overflow: "hidden", padding: "4px", margin: "-4px" }}>
-						<ConvertTo typeFile="image" onConvert={handleConvert} />
+						<ConvertTo typeFile={file.typeFile} extension={file.extension} onConvert={handleConvert} />
 					</motion.div>
 				)}
 			</AnimatePresence>

@@ -1,12 +1,11 @@
 import { FileTextIcon, ImageIcon, MusicIcon, VideoIcon, XIcon } from "lucide-react"
-
-type FileType = "video" | "audio" | "image" | "doc"
+import { FileType } from "../types/typeFile"
 
 const ICONS_MAP = {
 	audio: <MusicIcon className="h-5 w-5" />,
 	video: <VideoIcon className="h-5 w-5" />,
 	image: <ImageIcon className="h-5 w-5" />,
-	doc: <FileTextIcon className="h-5 w-5" />,
+	document: <FileTextIcon className="h-5 w-5" />,
 }
 
 interface SelectedFileProps {

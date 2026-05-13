@@ -1,25 +1,26 @@
 import { ArrowRightIcon, FileTextIcon, ImageIcon, MusicIcon, VideoIcon } from "lucide-react"
 import { useState } from "react"
+import { FILE_TYPES, FileType } from "../types/typeFile"
 
-type FileType = "video" | "audio" | "image" | "doc"
-
-const FORMAT_MAP: Record<FileType, { from: string; icon: React.ReactNode; options: string[] }> = {
-	audio: { from: "MP3", icon: <MusicIcon />, options: ["WAV", "AAC", "OGG", "FLAC", "M4A", "OPUS", "WMA"] },
-	video: { from: "MP4", icon: <VideoIcon />, options: ["MOV", "AVI", "MKV", "WEBM", "FLV", "GIF", "TS"] },
-	image: { from: "PNG", icon: <ImageIcon />, options: ["JPG", "WEBP", "AVIF", "GIF", "BMP", "TIFF", "ICO"] },
-	doc: { from: "DOCX", icon: <FileTextIcon />, options: ["PDF", "TXT", "ODT", "HTML", "MD", "RTF", "EPUB"] },
+const ICONS_MAP = {
+	audio: <MusicIcon className="h-5 w-5" />,
+	video: <VideoIcon className="h-5 w-5" />,
+	image: <ImageIcon className="h-5 w-5" />,
+	document: <FileTextIcon className="h-5 w-5" />,
 }
 
 interface ConvertToProps {
 	typeFile: FileType
-	onConvert?: (from: string, to: string) => void
+	extension: string
+	onConvert: (to: string) => void
 }
 
-export default function ConvertTo({ typeFile, onConvert }: ConvertToProps) {
-	const [outputFormat, setOutputFormat] = useState(FORMAT_MAP[typeFile].options[0])
+export default function ConvertTo({ typeFile, onConvert, extension }: ConvertToProps) {
+	const [outputFormat, setOutputFormat] = useState(FILE_TYPES[typeFile][0])
 
-	const formats = FORMAT_MAP[typeFile]
-
+	const Icon = ICONS_MAP[typeFile]
+	const formats = FILE_TYPES[typeFile].filter(fmt => fmt !== extension)
+	console.log(formats)
 	return (
 		<div className="rounded-xl">
 			<div className="bg-primary-foreground border-primary/40 shadow-primary rounded-lg border p-4 shadow-xs">
@@ -27,8 +28,8 @@ export default function ConvertTo({ typeFile, onConvert }: ConvertToProps) {
 					<div className="flex-1">
 						<p className="text-secondary-foreground mb-1.5 text-sm font-bold tracking-wide">FROM</p>
 						<div className="border-primary text-secondary-foreground inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium">
-							{formats.icon}
-							{formats.from}
+							{Icon}
+							<p className="uppercase">{extension}</p>
 						</div>
 					</div>
 
@@ -42,9 +43,9 @@ export default function ConvertTo({ typeFile, onConvert }: ConvertToProps) {
 							value={outputFormat}
 							onChange={e => setOutputFormat(e.target.value)}
 							className="border-primary text-secondary-foreground text-md w-full rounded-md border px-4 py-2">
-							{formats.options.map(fmt => (
-								<option key={fmt} value={fmt}>
-									{fmt}
+							{formats.map((fmt, i) => (
+								<option key={i} value={fmt}>
+									{fmt.toUpperCase()}
 								</option>
 							))}
 						</select>
@@ -53,7 +54,7 @@ export default function ConvertTo({ typeFile, onConvert }: ConvertToProps) {
 
 				<div className="border-primary mt-4 flex justify-end border-t pt-4">
 					<button
-						onClick={() => onConvert}
+						onClick={() => onConvert(outputFormat)}
 						className="border-primary hover:bg-primary/80 bg-primary text-primary-foreground flex cursor-pointer items-center gap-2 rounded-md border px-4 py-1.5 text-sm font-bold transition-colors">
 						Convert <ArrowRightIcon />
 					</button>
