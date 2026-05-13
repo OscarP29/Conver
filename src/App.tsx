@@ -1,15 +1,30 @@
 import { invoke } from "@tauri-apps/api/core"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { open, save } from "@tauri-apps/plugin-dialog"
 import { motion, AnimatePresence } from "framer-motion"
 import SelectFile from "./components/SelectFile"
 import ConvertTo from "./components/ConvertTo"
 import SeletedFile from "./components/SeletedFile"
 import { getExtension } from "./utils/getExtencion"
-import { FILE_TYPES, FileType } from "./types/typeFile"
+import { DepStatus, FILE_TYPES, FileType } from "./types/typeFile"
+import { island, ViewIslands } from "react-island"
+import ModalDependencies from "./components/ModalDependencies"
+import { checkDeps } from "./utils/dependencesFuncions"
 
 export default function App() {
+	const [depsStatus, setDepsStatus] = useState<DepStatus[]>()
+	const [checking, setChecking] = useState(true)
 	const [file, setFile] = useState<{ filePath: string; fileName: string; typeFile: FileType; extension: string }>()
+
+	useEffect(() => {
+		const handlerchecks = async () => {
+			const checks = await checkDeps()
+			setDepsStatus(checks)
+			setChecking(false)
+		}
+		handlerchecks()
+	}, [])
+
 	const filters = Object.entries(FILE_TYPES).map(([name, extensions]) => ({
 		name,
 		extensions: [...extensions],
@@ -43,18 +58,22 @@ export default function App() {
 		if (!outputPath) return
 		console.log(outputPath)
 		try {
-			const result = await invoke("convert_ffmpeg", {
+			const result: string = await invoke("convert_ffmpeg", {
 				input: file.filePath,
 				output: outputPath,
 			})
-			console.log(result)
+			island.success(result)
 		} catch (error) {
+			island.error("Something didn't go right :(")
 			console.error(error)
 		}
 	}
+	if (checking) return null
 
 	return (
 		<main className="bg-background flex h-screen flex-col gap-2 px-8 py-4">
+			<ModalDependencies initialCheck={depsStatus!} />
+			<ViewIslands position="bottom-right" islandConfig={{ theme: "light" }} />
 			<AnimatePresence mode="wait">
 				{file ? (
 					<motion.div
