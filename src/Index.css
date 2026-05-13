@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+:root {
+  --background: #fff0f8;
+  --primary: #e6067a;
+  --primary-foreground: #ffffff;
+
+  --secondary: #ffd6ff;
+  --secondary-foreground: #91185c;
+
+  --accent: #ffc1e3;
+  --accent-foreground: #91185c;
+}
+
+.dark {
+  --background: #1a0922;
+  --primary: #ff6bef;
+  --primary-foreground: #180518;
+
+  --secondary: #46204f;
+  --secondary-foreground: #ffb3ff;
+
+  --accent: #5a1f5d;
+  --accent-foreground: #ffb3ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}

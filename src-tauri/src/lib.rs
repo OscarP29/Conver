@@ -1,6 +1,5 @@
 use std::process::Command;
 
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 #[tauri::command]
 fn convert_ffmpeg(input: String, output: String) -> Result<String, String> {
     let command = Command::new("ffmpeg")
