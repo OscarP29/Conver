@@ -1,11 +1,13 @@
 use std::process::Command;
+
+use crate::dependencies::dep_path;
+
 mod dependencies;
 
 #[tauri::command]
-fn convert_ffmpeg(input: String, output: String) -> Result<String, String> {
-    let command = Command::new("ffmpeg")
-        .args(["-i", &input, &output])
-        .output();
+fn convert_ffmpeg(app: tauri::AppHandle, input: String, output: String) -> Result<String, String> {
+    let ffmpeg = dep_path(&app, "ffmpeg").ok_or("ffmpeg not found")?;
+    let command = Command::new(&ffmpeg).args(["-i", &input, &output]).output();
     match command {
         Ok(output_process) => {
             if output_process.status.success() {
