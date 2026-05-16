@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { ensureAllDeps } from "../utils/dependencesFuncions"
 import { DepStatus } from "../types/typeFile"
 import uselistenDepsProgress from "../hooks/listenDepsProgress"
+import Buttom from "./Buttom"
 
 const DEPENDENCIES = [
 	{
@@ -114,21 +115,13 @@ export default function ModalDependencies({ initialCheck, open }: ModalDependenc
 						{AllDependencies ? (
 							<div className="flex items-center justify-between">
 								<span className="text-secondary-foreground text-sm opacity-80">All dependencies ready</span>
-								<button
-									onClick={() => setVisible(!visible)}
-									className="border-primary hover:bg-primary/80 bg-primary text-primary-foreground flex cursor-pointer items-center gap-2 rounded-md border px-4 py-1.5 text-sm font-bold transition-colors">
-									Done!
-								</button>
+								<Buttom onClick={() => setVisible(!visible)}>Done!</Buttom>
 							</div>
 						) : hasError ? (
 							<div className="flex items-center justify-between">
 								<span className="flex items-center gap-1 text-sm text-red-500">One or more installs failed</span>
 
-								<button
-									onClick={() => ensureAllDeps()}
-									className="border-primary hover:bg-primary/80 bg-primary text-primary-foreground flex cursor-pointer items-center gap-2 rounded-md border px-4 py-1.5 text-sm font-bold transition-colors">
-									Retry
-								</button>
+								<Buttom onClick={() => ensureAllDeps()}>Retry</Buttom>
 							</div>
 						) : null}
 					</motion.div>

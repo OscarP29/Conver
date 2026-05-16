@@ -1,6 +1,7 @@
 import { ArrowRightIcon, FileTextIcon, ImageIcon, MusicIcon, VideoIcon } from "lucide-react"
 import { useState } from "react"
 import { FILE_TYPES, FileType } from "../types/typeFile"
+import Buttom from "./Buttom"
 
 const ICONS_MAP = {
 	audio: <MusicIcon className="h-5 w-5" />,
@@ -13,14 +14,21 @@ interface ConvertToProps {
 	typeFile: FileType
 	extension: string
 	onConvert: (to: string) => void
+	onConvertPandoc: (to: string) => void
+	loading: boolean
 }
 
-export default function ConvertTo({ typeFile, onConvert, extension }: ConvertToProps) {
+export default function ConvertTo({ typeFile, onConvert, onConvertPandoc, extension, loading }: ConvertToProps) {
 	const [outputFormat, setOutputFormat] = useState(FILE_TYPES[typeFile][0])
-
 	const Icon = ICONS_MAP[typeFile]
 	const formats = FILE_TYPES[typeFile].filter(fmt => fmt !== extension)
-	console.log(formats)
+	const handlerConvert = () => {
+		if (typeFile === "document") {
+			onConvertPandoc(outputFormat)
+		} else {
+			onConvert(outputFormat)
+		}
+	}
 	return (
 		<div className="rounded-xl">
 			<div className="bg-primary-foreground border-primary/40 shadow-primary rounded-lg border p-4 shadow-xs">
@@ -53,11 +61,9 @@ export default function ConvertTo({ typeFile, onConvert, extension }: ConvertToP
 				</div>
 
 				<div className="border-primary mt-4 flex justify-end border-t pt-4">
-					<button
-						onClick={() => onConvert(outputFormat)}
-						className="border-primary hover:bg-primary/80 bg-primary text-primary-foreground flex cursor-pointer items-center gap-2 rounded-md border px-4 py-1.5 text-sm font-bold transition-colors">
+					<Buttom loading={loading} onClick={handlerConvert} disabled={loading}>
 						Convert <ArrowRightIcon />
-					</button>
+					</Buttom>
 				</div>
 			</div>
 		</div>

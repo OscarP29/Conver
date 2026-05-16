@@ -6,12 +6,14 @@ import { ViewIslands } from "react-island"
 import ModalDependencies from "./components/ModalDependencies"
 import useDepsCheck from "./hooks/useDepsCheck"
 import useFileSelector from "./hooks/useFileSelector"
-import convertFfmpeg from "./utils/convertFfmpeg"
+import useConvertFfmpeg from "./hooks/useConvertFfmpeg"
+import useConvertPandoc from "./hooks/useConvertPandoc"
 
 export default function App() {
 	const { depsStatus, allReady, checking } = useDepsCheck()
 	const { file, clearFile, openFile } = useFileSelector()
-	const { convert } = convertFfmpeg(file)
+	const { convert, loading } = useConvertFfmpeg(file)
+	const { convertPandoc } = useConvertPandoc(file)
 
 	if (checking) return null
 
@@ -52,7 +54,13 @@ export default function App() {
 						exit={{ height: 0, opacity: 0 }}
 						transition={{ duration: 0.25, ease: "easeInOut", delay: 0.05 }}
 						style={{ overflow: "hidden", padding: "4px", margin: "-4px" }}>
-						<ConvertTo typeFile={file.typeFile} extension={file.extension} onConvert={convert} />
+						<ConvertTo
+							typeFile={file.typeFile}
+							extension={file.extension}
+							onConvert={convert}
+							onConvertPandoc={convertPandoc}
+							loading={loading}
+						/>
 					</motion.div>
 				)}
 			</AnimatePresence>

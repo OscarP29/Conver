@@ -10,11 +10,12 @@ interface SelectedFile {
 	extension: string
 }
 
-const filters = Object.entries(FILE_TYPES).map(([name, extensions]) => ({
-	name,
-	extensions: [...extensions],
-}))
-
+const filters = [
+	{
+		name: "Supported Files",
+		extensions: Object.values(FILE_TYPES).flat(),
+	},
+]
 export default function useFileSelector() {
 	const [file, setFile] = useState<SelectedFile>()
 

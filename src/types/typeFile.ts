@@ -23,7 +23,7 @@ export const FILE_TYPES = {
 
 	audio: ["mp3", "wav", "ogg", "flac", "aac", "m4a", "wma", "aiff", "opus"],
 
-	document: ["pdf", "doc", "docx", "md", "txt"],
+	document: ["doc", "docx", "md", "txt"],
 } satisfies Record<string, string[]>
 
 export type FileType = keyof typeof FILE_TYPES
