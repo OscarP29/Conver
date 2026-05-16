@@ -1,4 +1,4 @@
-<div align="center"> <img src="https://capsule-render.vercel.app/api?type=venom&height=300&color=e6067a&text=CONVER&section=header&reversal=false&textBg=false&strokeWidth=0&stroke=0&fontSize=80&desc=Quick%20and%20simple%20conversion&descAlignY=64&fontColor=fff"/> </div> <p align="center">
+<div align="center"> <img src="public/logo.png"/> </div> <p align="center">
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=fff&color=e6067a" />
   <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=fff&color=1e1e1e" />
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=fff&color=e6067a" />
@@ -8,115 +8,115 @@
 
 ---
 
-## ¿Qué es Conver?
+## What is Conver?
 
-**Conver** es una aplicación de escritorio que convierte archivos entre distintos formatos sin depender de servicios en la nube. Todo el procesamiento ocurre **localmente en tu máquina**, garantizando privacidad y velocidad.
+**Conver** is a desktop application that converts files between different formats without relying on cloud services. All processing happens **locally on your machine**, ensuring privacy and speed.
 
-Internamente orquesta dos de las herramientas de conversión más potentes del ecosistema open source:
+Internally it orchestrates two of the most powerful conversion tools in the open source ecosystem:
 
-| Herramienta | Uso                                                   |
-| ----------- | ----------------------------------------------------- |
-| **ffmpeg**  | Conversión de video, audio e imágenes                 |
-| **pandoc**  | Conversión de documentos (Markdown, DOCX, HTML, etc.) |
+| Tool       | Usage                                            |
+| ---------- | ------------------------------------------------ |
+| **ffmpeg** | Video, audio and image conversion                |
+| **pandoc** | Document conversion (Markdown, DOCX, HTML, etc.) |
 
-La interfaz está construida con **React + TypeScript** y el backend nativo con **Rust** a través de **Tauri**.
+The interface is built with **React + TypeScript** and the native backend with **Rust** via **Tauri**.
 
 ---
 
-## Instalación y Desarrollo
+## Installation and Development
 
-### Prerrequisitos
+### Prerequisites
 
-Asegúrate de tener las siguientes herramientas instaladas antes de comenzar:
+Make sure you have the following tools installed before getting started:
 
-| Herramienta | Versión mínima |
-| ----------- | -------------- |
-| Node.js     | 18+            |
-| Rust        | 1.77+          |
+| Tool    | Minimum version |
+| ------- | --------------- |
+| Node.js | 18+             |
+| Rust    | 1.77+           |
 
-### Clonar y configurar
+### Clone and set up
 
 ```bash
-# Clonar el repositorio
+# Clone the repository
 git clone https://github.com/OscarP29/Conver
 cd Conver
 
-# Instalar dependencias de Node
+# Install Node dependencies
 npm install
 ```
 
-### Correr en desarrollo
+### Run in development
 
 ```bash
 npm run tauri dev
 ```
 
-> Esto abre la ventana nativa con HMR de Vite activo. Los cambios en `src/` se reflejan al instante; los cambios en `src-tauri/src/` recompilan el binario Rust.
+> This opens the native window with Vite's HMR active. Changes in `src/` are reflected instantly; changes in `src-tauri/src/` recompile the Rust binary.
 
-### Compilar para producción
+### Build for production
 
 ```bash
 npm run tauri build
 ```
 
-> El instalador se genera en `src-tauri/target/release/bundle/`.
+> The installer is generated in `src-tauri/target/release/bundle/`.
 
 ---
 
-## Herramientas Externas
+## External Tools
 
-Conver requiere `ffmpeg` y `pandoc` instalados en el sistema. Puedes descargarlos desde sus páginas oficiales:
+Conver requires `ffmpeg` and `pandoc` installed on the system. You can download them from their official pages:
 
-| Dependencia | Sitio oficial                     |
-| ----------- | --------------------------------- |
-| Pandoc      | [pandoc.org](https://pandoc.org/) |
-| FFmpeg      | [ffmpeg.org](https://ffmpeg.org/) |
+| Dependency | Official site                     |
+| ---------- | --------------------------------- |
+| Pandoc     | [pandoc.org](https://pandoc.org/) |
+| FFmpeg     | [ffmpeg.org](https://ffmpeg.org/) |
 
-> **Nota:** Al iniciar, Conver verifica la disponibilidad de estas herramientas mediante `check_deps`. Si alguna no está instalada, la aplicación intentará instalarla automáticamente. Estas instalaciones estaran ubicadas en `Appdata/Roaming/com.conver/bin`
+> **Note:** On startup, Conver checks the availability of these tools via `check_deps`. If any is not installed, the application will attempt to install it automatically. These installations will be located in `Appdata/Roaming/com.conver/bin`
 
 ---
 
-## Guía de Contribución
+## Contribution Guide
 
-¡Las contribuciones son bienvenidas! Sigue estos pasos para colaborar:
+Contributions are welcome! Follow these steps to collaborate:
 
-**1. Haz un fork del repositorio**
+**1. Fork the repository**
 
-Haz clic en **Fork** en la esquina superior derecha para crear una copia en tu cuenta de GitHub.
+Click **Fork** in the upper right corner to create a copy in your GitHub account.
 
-**2. Clona tu fork**
+**2. Clone your fork**
 
 ```bash
-git clone https://github.com/TU-USUARIO/Conver.git
+git clone https://github.com/YOUR-USERNAME/Conver.git
 cd Conver
 ```
 
-**3. Crea una nueva rama**
+**3. Create a new branch**
 
 ```bash
-git checkout -b feature/nueva-funcion
+git checkout -b feature/new-feature
 ```
 
-**4. Realiza tus cambios**
+**4. Make your changes**
 
-Aplica las modificaciones que quieras y asegúrate de que el proyecto siga funcionando correctamente.
+Apply the modifications you want and make sure the project still works correctly.
 
-**5. Guarda los cambios**
+**5. Save your changes**
 
 ```bash
 git add .
-git commit -m "feat: agrega nueva funcionalidad"
+git commit -m "feat: add new functionality"
 ```
 
-**6. Sube los cambios**
+**6. Push your changes**
 
 ```bash
-git push origin feature/nueva-funcion
+git push origin feature/new-feature
 ```
 
-**7. Abre un Pull Request**
+**7. Open a Pull Request**
 
-Ve a GitHub y crea un **Pull Request** describiendo claramente los cambios realizados y el problema que resuelven.
+Go to GitHub and create a **Pull Request** clearly describing the changes made and the problem they solve.
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&height=300&color=e6067a&text=Conver&section=footer&desc=Made%20with%20love&descAlignY=64&fontColor=fff"/>
