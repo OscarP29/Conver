@@ -1,15 +1,16 @@
 import { invoke } from "@tauri-apps/api/core"
 import { save } from "@tauri-apps/plugin-dialog"
-import { useState } from "react"
 import { island } from "react-island"
 
 interface FileInfo {
 	filePath: string
 	fileName: string
 }
-export default function useConvertFfmpeg(file: FileInfo | undefined) {
-	const [loading, setLoading] = useState<boolean>(false)
-	const convert = async (to: string) => {
+export default function useConvertFfmpeg(
+	file: FileInfo | undefined,
+	setLoading: React.Dispatch<React.SetStateAction<boolean>>,
+) {
+	const convertFfmpeg = async (to: string) => {
 		if (!file) return
 
 		const outputPath = await save({
@@ -34,5 +35,5 @@ export default function useConvertFfmpeg(file: FileInfo | undefined) {
 		}
 	}
 
-	return { convert, loading }
+	return { convertFfmpeg }
 }

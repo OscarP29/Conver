@@ -45,7 +45,7 @@ export default function ModalDependencies({ initialCheck, open }: ModalDependenc
 			{visible && (
 				<motion.div
 					key="overlay"
-					className="fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+					className="fixed inset-0 mt-8 flex items-center justify-center bg-black/50 backdrop-blur-sm"
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
@@ -85,7 +85,6 @@ export default function ModalDependencies({ initialCheck, open }: ModalDependenc
 						<div className="space-y-4">
 							{DEPENDENCIES.map(d => {
 								const dependencie = states[d.id]
-								console.log(dependencie)
 								return (
 									<div key={d.id}>
 										<div className="mb-1.5 flex items-center justify-between">

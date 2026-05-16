@@ -13,20 +13,20 @@ const ICONS_MAP = {
 interface ConvertToProps {
 	typeFile: FileType
 	extension: string
-	onConvert: (to: string) => void
+	onConvertFfmpeg: (to: string) => void
 	onConvertPandoc: (to: string) => void
 	loading: boolean
 }
 
-export default function ConvertTo({ typeFile, onConvert, onConvertPandoc, extension, loading }: ConvertToProps) {
-	const [outputFormat, setOutputFormat] = useState(FILE_TYPES[typeFile][0])
-	const Icon = ICONS_MAP[typeFile]
+export default function ConvertTo({ typeFile, onConvertFfmpeg, onConvertPandoc, extension, loading }: ConvertToProps) {
 	const formats = FILE_TYPES[typeFile].filter(fmt => fmt !== extension)
+	const [outputFormat, setOutputFormat] = useState(formats[0])
+	const Icon = ICONS_MAP[typeFile]
 	const handlerConvert = () => {
 		if (typeFile === "document") {
 			onConvertPandoc(outputFormat)
 		} else {
-			onConvert(outputFormat)
+			onConvertFfmpeg(outputFormat)
 		}
 	}
 	return (

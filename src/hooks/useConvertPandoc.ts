@@ -1,14 +1,15 @@
 import { invoke } from "@tauri-apps/api/core"
 import { save } from "@tauri-apps/plugin-dialog"
-import { useState } from "react"
 import { island } from "react-island"
 
 interface FileInfo {
 	filePath: string
 	fileName: string
 }
-export default function useConvertPandoc(file: FileInfo | undefined) {
-	const [loading, setLoading] = useState<boolean>(false)
+export default function useConvertPandoc(
+	file: FileInfo | undefined,
+	setLoading: React.Dispatch<React.SetStateAction<boolean>>,
+) {
 	const convertPandoc = async (to: string) => {
 		if (!file) return
 
@@ -34,5 +35,5 @@ export default function useConvertPandoc(file: FileInfo | undefined) {
 		}
 	}
 
-	return { convertPandoc, loading }
+	return { convertPandoc }
 }
