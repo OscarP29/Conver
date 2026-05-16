@@ -42,7 +42,7 @@ jobs:
       - name: Instalar dependencias del frontend
         run: npm install
 
-      - name: Build y empaquetado Tauri (solo Windows)
+      - name: Build y empaquetado Tauri para Windows
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -55,5 +55,5 @@ jobs:
             Descarga el instalador `.exe` de abajo para instalar la app en Windows.
 
           releaseDraft: true
-          prerelease: false ¿
+          prerelease: false
           args: --target x86_64-pc-windows-msvc
